@@ -2,7 +2,7 @@
 const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
-const output = 'output/phase-5/'
+const output = process.env.REVIEW_OUTPUT || 'output/phase-6/'
 const origin = process.argv[2] || 'http://127.0.0.1:5254/'
 async function run() {
   fs.mkdirSync(output, { recursive: true })
@@ -68,7 +68,7 @@ async function run() {
       stats[id] = { counts, ...metrics }
       return canvas.screenshot({
         path: output + id + '.png',
-        style: 'aside {visibility:hidden!important}',
+        style: 'header,aside,footer,section {visibility:hidden!important}',
       })
     }
     async function drag(x, y, dx, dy) {
@@ -141,6 +141,8 @@ async function run() {
     for (let i = 0; i < 5; i++) await shot('gesture' + i, 640)
     await click('Re-center')
     await page.waitForTimeout(2000)
+    await click('3×')
+    await page.getByLabel('Seek').fill('260')
     const video = await page.evaluate(async () => {
       const stream = document.querySelector('canvas').captureStream(30)
       const recorder = new MediaRecorder(stream, {
@@ -151,7 +153,7 @@ async function run() {
       recorder.ondataavailable = (e) => chunks.push(e.data)
       const done = new Promise((resolve) => (recorder.onstop = resolve))
       recorder.start()
-      await new Promise((resolve) => setTimeout(resolve, 12800))
+      await new Promise((resolve) => setTimeout(resolve, 22200))
       recorder.stop()
       await done
       stream.getTracks().forEach((track) => track.stop())
@@ -163,7 +165,7 @@ async function run() {
       return result
     })
     fs.writeFileSync(
-      '/tmp/phase5-review.webm',
+      process.env.REVIEW_MOVIE || '/tmp/phase6-review.webm',
       Buffer.from(video.split(',')[1], 'base64'),
     )
     fs.writeFileSync(

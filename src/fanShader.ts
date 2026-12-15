@@ -40,9 +40,20 @@ void main(){
  float cheer=step(.85,action)*(1.-step(.95,action))*blend;
  float friendTurn=step(.95,action)*blend*props.z;
  float swing=(1.-step(.45,action))*blend;
+ float at=t-phase*.87;
+ float invite=smoothstep(123.,125.,at)-smoothstep(146.,148.,at);
+ float chorus=smoothstep(148.,192.,at)-smoothstep(263.,265.,at);
+ float burst=smoothstep(263.,264.,at)-smoothstep(272.,279.,at);
+ float applause=smoothstep(276.,281.,at)*(1.-.72*smoothstep(283.,384.,at));
+ float response=max(invite,burst);
+ float syncWave=sin(t*2.15+phase+anchor.x*.08+anchor.z*.055);
+ wave=mix(wave,syncWave,.18+.54*chorus+.43*response);
+ swing=mix(swing,.9,.55*chorus);
+ cheer=max(cheer,max(response*(.68+.32*phase),applause*(.73+.25*sin(at*8.))));
  float sway=wave*(.022+.045*blend*(1.-step(.7,action)));
  float raise=.38+.34*swing+.47*cheer+.08*wave+.09*phase;
- float lean=wave*(.11+.53*swing);
+ raise=mix(.23+.1*phase,min(1.,raise+.15*chorus),smoothstep(0.,16.,at));
+ float lean=wave*(.11+.53*swing+.2*response);
  // Two front-row gestures alternate with long rests. Use a periodic clock
  // so the entire foreground crossing sequence can be inspected in 12 s.
  if(abs(anchor.x)<1.2 && anchor.z>117. && anchor.z<119.5 && traits.x>.5){
@@ -91,7 +102,7 @@ void main(){
  if(arm){
   bool holding=hand==side;
   bool recording=!holding && props.x>.5;
-  float lift=holding?raise:recording?.54+.32*sin(t*.93+phase*31.):.035+.87*cheer;
+  float lift=holding?raise:recording?mix(.16,.59+.24*sin(t*.93+phase*31.)+.16*max(chorus,response),smoothstep(phase*12.,phase*12.+3.,t)):.035+.87*cheer;
   float angle=holding?lean:hand*.09;
   mat2 tilt=rotate2(-angle);
   mat2 shoulder=rotate2(mix(-2.94,-.18,lift));
@@ -165,6 +176,7 @@ void main(){
  float rim=pow(1.-abs(dot(normalize(cameraPosition-anchor.xyz),n)),3.);
  paint=base*(vec3(.075,.069,.19)+max(0.,dot(n,vec3(.25,.67,-.67)))*vec3(.32,.27,.64))
   +rim*vec3(.011,.009,.042);
+ paint*=1.+.68*invite+.42*burst;
  if(lit)paint+=max(0.,n.x*side+n.y*.5)*hue*.075*(base+.15);
  if(tint==7.)paint=hue*(1.34-.52*rim+.18*n.y)+.083;
  if(tint==8.)paint=vec3(.58,.57,.72)*(.55+.22*n.y+.14*n.x);

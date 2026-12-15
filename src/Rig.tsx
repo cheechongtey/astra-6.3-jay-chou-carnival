@@ -1,13 +1,9 @@
-import { useFrame } from '@react-three/fiber'
+import { lighting } from './timeline'
+import { useShowFrame } from './playback'
 import { useMemo, useRef } from 'react'
 import { AdditiveBlending, Vector2, DoubleSide, Group, Vector3 } from 'three'
 import { levels, type Graphics } from './graphics'
 
-// Keep verification captures repeatable without adding playback controls.
-const at = new URLSearchParams(location.search).get('lightingTime')
-function previewTime(elapsed: number) {
-  return at !== null && Number.isFinite(+at) ? +at : elapsed
-}
 const noise = `
 float hash(vec2 p){
  vec3 v=fract(p.xyx*.1031);
@@ -28,7 +24,7 @@ void main(){
 }`
 const shaft = `
 varying vec2 v;
-uniform vec2 motion;
+uniform vec2 motion;uniform vec3 beam;
 #define time motion.x
 #define haze motion.y
 ${noise}
@@ -37,12 +33,12 @@ void main(){
  float edge=exp(-r*r*5.)*(1.-smoothstep(.72,1.,r));
  float air=mix(1.,.64+.76*mist(vec2(v.y*11.-time*.27,time*.13+v.x*.32)),haze);
  float fade=pow(max(0.,1.-v.y),2.4);
- gl_FragColor=vec4(.73,.76,1.,edge*air*fade*.39);
+ gl_FragColor=vec4(beam,edge*air*fade*.39);
 }`
 const cloud = `
 varying vec2 v;
 uniform float detail;
-uniform vec2 motion;
+uniform vec2 motion;uniform vec3 beam;
 #define time motion.x
 ${noise}
 void main(){
@@ -50,7 +46,7 @@ void main(){
  float n=mist(p)*.65+.25*mist(p*2.4+time*.07);
  if(detail>1.)n+=.1*mist(p*5.5);
  float falloff=pow(max(0.,1.-length((v-.5)*2.)),1.7);
- gl_FragColor=vec4(.19,.051,.85,falloff*(.012+.102*n));
+ gl_FragColor=vec4(mix(vec3(.19,.051,.85),beam*.65,.54),falloff*(.012+.102*n));
 }`
 const flare = `
 varying vec2 v;
@@ -71,6 +67,7 @@ void main(){
  vec3 pos=source+axis*(.48+v.y*91.)+across*(v.x-.5)*(.69+v.y*8.);
  gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
 }`
+const warm = new Vector3(1.8, 0.87, 0.25)
 const front = new Vector3(0, 0, 1)
 const blend = {
   transparent: true,
@@ -93,13 +90,22 @@ export function Rig({
   const uniforms = useMemo(
     () => ({
       motion: { value: motion },
+      beam: { value: new Vector3() },
       detail: { value: levels.indexOf(s.quality) },
     }),
     [s.quality, motion],
   )
-  useFrame(({ clock }) => {
-    const t = previewTime(clock.elapsedTime)
+  useShowFrame((t) => {
     if (!s.beams && !s.haze) return
+    const { energy, gold, purple, verse } = lighting(t)
+    uniforms.beam.value
+      .set(
+        0.8 - 0.55 * verse + 0.7 * purple,
+        0.83 + 0.13 * verse - 0.65 * purple,
+        1.1,
+      )
+      .lerp(warm, gold)
+      .multiplyScalar(0.84 + energy)
     motion.set(t, Number(s.haze))
     if (!s.beams) return
     heads.current?.children.forEach((lamp, i) => {
@@ -110,7 +116,7 @@ export function Rig({
         .set(
           side *
             ((spread - 0.37) * (0.8 + 0.32 * fan) +
-              0.39 * Math.sin(t * 0.34 + spread * 2)),
+              (0.18 + energy * 0.44) * Math.sin(t * 0.34 + spread * 2)),
           0.12 + 0.38 * (1 - spread) + 0.16 * Math.sin(t * 0.51 + spread * 4),
           1,
         )

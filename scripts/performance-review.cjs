@@ -1,10 +1,33 @@
 const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
-const output = 'output/phase-5/'
+const output = process.env.REVIEW_OUTPUT || 'output/phase-6/'
 async function review() {
   const browser = await chromium.launch({ channel: 'chrome' })
   try {
     const p = await browser.newPage({ viewport: { width: 1280, height: 800 } })
+    await p.addInitScript(() => {
+      // Track actual instance submissions and live GL buffers across preset swaps.
+      const proto = WebGL2RenderingContext.prototype
+      const create = proto.createBuffer,
+        remove = proto.deleteBuffer,
+        draw = proto.drawElementsInstanced
+      const buffers = new Set()
+      proto.createBuffer = function () {
+        const b = create.call(this)
+        buffers.add(b)
+        return b
+      }
+      proto.deleteBuffer = function (b) {
+        buffers.delete(b)
+        return remove.call(this, b)
+      }
+      proto.drawElementsInstanced = function (...args) {
+        if (args[1] === 6 && [40000, 22000, 9000].includes(args[4]))
+          window.flakes = args[4]
+        return draw.apply(this, args)
+      }
+      window.bufferCount = () => buffers.size
+    })
     const errors = []
     p.on('pageerror', (e) => errors.push(String(e)))
     p.on('console', (m) => {
@@ -31,7 +54,7 @@ async function review() {
       ['portrait', 0, 'close'],
       ['sing', 1, 'front'],
       ['left', 26, 'front'],
-      ['offer', 10, 'front'],
+      ['offer', 126, 'front'],
       ['side', 11, 'profile'],
       ['band', 1, 'wide'],
     ]) {
@@ -94,6 +117,8 @@ async function review() {
       ['Bloom', 'bloom'],
       ['Moving beams', 'beams'],
       ['Atmospheric haze', 'haze'],
+      ['Lens flare', 'flare'],
+      ['Exposure adaptation', 'exposure'],
     ]) {
       const toggle = p.getByRole('switch', { name })
       await toggle.click()
@@ -127,6 +152,34 @@ async function review() {
     await p.waitForSelector('canvas[data-crowd]')
     assert.equal(await selector.inputValue(), 'Mint green')
     await selector.selectOption('Electric magenta')
+    await open('lightingTime=275')
+    await click('Graphics')
+    const loads = []
+    for (const [quality, count] of [
+      ['High', 40000],
+      ['Medium', 22000],
+      ['Low', 9000],
+      ['High', 40000],
+    ]) {
+      await click(quality)
+      await p.waitForFunction((n) => window.flakes === n, count, {
+        timeout: 4000,
+      })
+      await p.waitForTimeout(450)
+      loads.push(
+        await p.evaluate(() => ({
+          count: window.flakes,
+          buffers: window.bufferCount(),
+          textures: +document.querySelector('canvas').dataset.textures,
+        })),
+      )
+    }
+    console.log('Peak resources', loads)
+    require('node:fs').writeFileSync(
+      output + 'resources.json',
+      JSON.stringify(loads, null, 2),
+    )
+    assert.deepEqual(loads[0], loads[3])
     await open('shot=audience')
     await click('Graphics')
     const metrics = []

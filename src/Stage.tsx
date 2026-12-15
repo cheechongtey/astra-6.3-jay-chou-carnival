@@ -1,3 +1,7 @@
+import { Confetti } from './Confetti'
+import { lighting } from './timeline'
+import { useShowFrame, invalidateShow } from './playback'
+import { useEffect } from 'react'
 import { Performance } from './Performance'
 import { useLive } from './live'
 import { Scenery } from './Scenery'
@@ -5,7 +9,7 @@ import { useMemo } from 'react'
 import { Rig } from './Rig'
 import { levels, type Graphics } from './graphics'
 
-import { DoubleSide, Vector3 } from 'three'
+import { ShaderMaterial, DoubleSide, Vector3 } from 'three'
 import { stageZ } from './layout'
 import { buildStage } from './stageGeometry'
 
@@ -25,7 +29,7 @@ void main(){
 const fragment = `
 varying float kind;
 varying vec3 p,n,base,eye;
-uniform sampler2D spillMap; uniform vec3 dirs[14];
+uniform bool broadcast; uniform vec3 washColor; uniform sampler2D spillMap; uniform vec3 dirs[14];
 uniform float spill,reflection,beams,detail;
 void main(){
  vec3 normalDir=normalize(n)*(gl_FrontFacing?1.:-1.);
@@ -33,12 +37,12 @@ void main(){
  vec3 R=reflect(-V,normalDir);
  float side=sign(p.x);
  vec3 delta=vec3(24.*side,10.5,2.54)-p;
- vec3 led=texture2D(spillMap,vec2(.5)).rgb;
+ vec3 led=broadcast?vec3(0.):texture2D(spillMap,vec2(.5)).rgb;
  float facing=.35+.65*abs(dot(normalDir,normalize(delta)));
  float falloff=1.-smoothstep(5.,17.,length(delta));
  vec3 light=led*spill*falloff*facing*smoothstep(-3.,3.,p.z);
- vec3 wash=vec3(.006,.027,.34)*(.36+.64*max(0.,normalDir.z+normalDir.y));
- vec3 c=base*vec3(.44,.32,.96)+wash+light*.75;
+ vec3 wash=washColor*(.36+.64*max(0.,normalDir.z+normalDir.y));
+ vec3 c=base*(vec3(.44,.32,.62)+washColor)+wash+light*.75;
  float shine=0.;
  if(reflection>0. && beams>0.){
    for(int i=0;i<14;i++){
@@ -63,14 +67,16 @@ void main(){
  gl_FragColor=vec4(c,1.);
 }`
 export function Stage({ settings: s }: { settings: Graphics }) {
-  const { feed, time } = useLive(s.quality)
+  const { feed } = useLive(s.quality)
   const directions = useMemo(
     () => Array.from({ length: 14 }, () => new Vector3()),
     [],
   )
   const uniforms = useMemo(
     () => ({
+      broadcast: { value: false },
       dirs: { value: directions },
+      washColor: { value: new Vector3() },
       spillMap: { value: feed.spill.texture },
 
       spill: { value: Number(s.spill) },
@@ -80,11 +86,27 @@ export function Stage({ settings: s }: { settings: Graphics }) {
     }),
     [directions, s, feed],
   )
+  useEffect(invalidateShow, [s])
+  useShowFrame((t) => {
+    const { purple, verse, blue, gold } = lighting(t)
+    uniforms.washColor.value.set(
+      0.006 + 0.4 * purple + 0.57 * gold,
+      0.019 + 0.028 * verse + 0.24 * gold,
+      0.24 + 0.14 * verse + 0.35 * blue + 0.2 * purple - 0.34 * gold,
+    )
+  })
   return (
     <group position={[0, 0, stageZ]}>
-      <Performance time={time} settings={s} />
+      <Performance settings={s} />
+      <Confetti quality={s.quality} />
       <Scenery /> <Rig settings={s} directions={directions} />
-      <mesh geometry={structure}>
+      <mesh
+        geometry={structure}
+        onBeforeRender={(_, __, camera, ___, material) => {
+          if (material instanceof ShaderMaterial)
+            material.uniforms.broadcast.value = camera === feed.camera
+        }}
+      >
         <shaderMaterial
           side={DoubleSide}
           vertexColors

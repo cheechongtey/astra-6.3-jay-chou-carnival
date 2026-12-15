@@ -31,7 +31,7 @@ async function review() {
       if (!inspect) await p.getByRole('button', { name: '3×' }).click()
       await p.waitForTimeout(550)
       await p.screenshot({
-        path: 'output/phase-5/portrait-review/' + id + '.png',
+        path: 'output/phase-6/portrait-review/' + id + '.png',
         style: 'header,footer,aside,section{visibility:hidden!important}',
       })
     }

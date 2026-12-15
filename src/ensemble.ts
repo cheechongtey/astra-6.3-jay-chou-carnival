@@ -9,7 +9,7 @@ import {
   SphereGeometry,
   Vector3,
 } from 'three'
-import { walk } from './show.ts'
+import { walk, offering } from './show.ts'
 const { sin, cos, PI } = Math
 const v = (x = 0, y = 0, z = 0) => new Vector3(x, y, z)
 const up = v(0, 1, 0)
@@ -293,8 +293,11 @@ export function singer() {
       0.21 * sin(t * 1.6) - yaw * 0.29,
       0.05 * sin(t * 2),
     )
-    const offer = Math.max(0, cos(((t - 10) * PI) / 10)) ** 18
-    face(t, offer)
+    const offer = offering(t)
+    const ending = Math.min(1, Math.max(0, (t - 278) / 2))
+    head.rotation.x += ending * 0.21 * (1 + sin(t * 0.82))
+    head.rotation.y += ending * 0.58 * sin(t * 0.56)
+    face(t, Math.max(offer, ending))
     const mouth = v(-0.012, -0.068, 0.13)
       .applyQuaternion(head.quaternion)
       .add(head.position)
@@ -304,6 +307,7 @@ export function singer() {
     const grip = mouth
       .addScaledVector(axis, -0.108)
       .lerp(v(-0.18, 1.44, 0.555), offer)
+      .lerp(v(-0.27, 1.09, 0.29), ending)
     mic.quaternion
       .setFromUnitVectors(up, axis)
       .premultiply(
@@ -314,7 +318,11 @@ export function singer() {
       const s = i ? 1 : -1,
         shoulder = v(0.21 * s, 1.403, 0)
       const goal = i
-        ? v(0.255 + 0.19 * reach, 0.894 + 0.51 * reach, 0.1 + 0.39 * reach)
+        ? v(
+            0.255 + 0.19 * reach,
+            0.894 + (t >= 148 ? 0.79 : 0.51) * reach,
+            0.1 + 0.39 * reach,
+          )
         : grip
       const elbow = shoulder.clone().lerp(goal, 0.5)
       const bend = v(s * 0.32, -1, 0.19),

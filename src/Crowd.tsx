@@ -1,4 +1,4 @@
-import { colors, type Hue } from './wands'
+import { colors, wandCue, type Hue } from './wands'
 import { audienceCam } from './live'
 import { CanvasTexture, Color } from 'three'
 import { useFrame } from '@react-three/fiber'
@@ -22,8 +22,9 @@ import { audience } from './audience'
 import { fanGeometry } from './fanGeometry'
 import { fanFragment, fanVertex } from './fanShader'
 
-const freeze = new URLSearchParams(location.search).get('lightingTime')
+import { frame, invalidateShow } from './playback'
 const diagnostics = new URLSearchParams(location.search).has('crowdStats')
+const lavender = new Color(colors.Lavender)
 const population = audience()
 function branding() {
   const c = document.createElement('canvas')
@@ -172,6 +173,7 @@ export function Crowd({
   hue: Hue
   feed?: boolean
 }) {
+  useEffect(invalidateShow, [lit, hue])
   const root = useRef<Group>(null)
   const ref = useRef<ReturnType<typeof build> | null>(null)
   useEffect(() => {
@@ -191,14 +193,18 @@ export function Crowd({
       }
     }
   }, [feed])
-  useFrame(({ camera: viewer, gl, clock }) => {
+  useFrame(({ camera: viewer, gl }) => {
     const state = ref.current
     if (!state) return
     const camera = feed ? audienceCam : viewer
-    state.uniforms.hue.value.set(colors[hue])
+
     const { uniforms, batches, previous, current, frustum } = state
-    uniforms.seconds.value =
-      freeze !== null && Number.isFinite(+freeze) ? +freeze : clock.elapsedTime
+    uniforms.seconds.value = feed ? frame.capture : frame.seconds
+    const cue = wandCue(uniforms.seconds.value, hue)
+    uniforms.hue.value
+      .set(cue.base)
+      .lerp(lavender, cue.lavender)
+      .multiplyScalar(cue.brightness)
     uniforms.lit.value = lit
     uniforms.pixels.value = feed
       ? audienceCam.userData.height

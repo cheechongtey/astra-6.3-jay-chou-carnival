@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
-import { walk, shotAt, shots } from '../src/show.ts'
+import { walk, shotAt, shots, cuts, offering } from '../src/show.ts'
 const counts = Object.fromEntries(shots.map((name) => [name, 0]))
 let prev = walk(0)
-for (let i = 0; i < 2400; i++) {
+for (let i = 0; i < 23700; i++) {
   const t = i / 60,
     p = walk(t)
-  counts[shotAt(t)]++
+  if (t < 278) counts[shotAt(t)]++
   assert(Math.abs(p.x) <= 6 && Math.abs(p.x - prev.x) < 0.017)
   for (const [j, f] of p.feet.entries()) {
     assert(Math.abs(f.x + p.x - prev.feet[j].x - prev.x) < 0.071)
@@ -13,15 +13,19 @@ for (let i = 0; i < 2400; i++) {
   }
   prev = p
 }
-assert.deepEqual(
-  Object.values(counts).map((x) => x / 24),
-  [45, 20, 15, 10, 10],
-)
+for (const [i, [at, shot]] of cuts.entries()) {
+  const length = (cuts[i + 1]?.[0] ?? 278) - at
+  assert(length >= 4 && length <= 10)
+  assert.equal(shotAt(at), shot)
+}
+assert(Object.values(counts).every(Boolean))
+assert(offering(130) > 0.5)
+assert.equal(walk(263).x, 0)
 assert.equal(walk(10).x, 6)
 assert.equal(walk(26).x, -6)
 console.log(counts)
 // Planted feet must retain the same world coordinate throughout a stride.
-for (let i = 1; i < 2400; i++) {
+for (let i = 1; i < 23700; i++) {
   const a = walk((i - 1) / 60),
     b = walk(i / 60)
   if (a.x === b.x) continue

@@ -1,3 +1,4 @@
+import { frame } from './playback'
 import { useFrame } from '@react-three/fiber'
 import { useRef, useEffect } from 'react'
 import {
@@ -86,6 +87,7 @@ export function Lighting({ settings: s }: { settings: Graphics }) {
     },
     [],
   )
+  const revision = useRef(-1)
   useFrame(({ gl, camera, scene }, dt) => {
     pipeline.current ??= post()
     const {
@@ -134,7 +136,11 @@ export function Lighting({ settings: s }: { settings: Graphics }) {
             1.15,
           )
     const goal = 1 + 0.65 * (1 - coverage)
-    const adapted = MathUtils.damp(u.exposure.value, goal, 3, dt)
+    const adapted =
+      revision.current === frame.revision
+        ? MathUtils.damp(u.exposure.value, goal, 3, dt)
+        : goal
+    revision.current = frame.revision
     // Stop subpixel changes after the transition so comparisons are repeatable.
     u.exposure.value = !s.adaptation
       ? 1

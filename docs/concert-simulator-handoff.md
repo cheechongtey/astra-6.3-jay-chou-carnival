@@ -1,6 +1,6 @@
 # Carnival Simulator — project handoff
 
-**15 December 2026 · Phase 5 implemented (22/22 tasks) · Visual approval pending**
+**15 December 2026 · Phases 1–7 visually approved · Phase 7 complete (19/19 tasks)**
 
 Build a desktop 3D concert simulator inspired by the 15 January 2023 Carnival World Tour I show at Bukit Jalil National Stadium in Kuala Lumpur. Give equal weight to two experiences, judging the view from a seat and feeling present during 七里香 (Qi Li Xiang). The first view should open at spectator eye level, looking across a sea of pink lights toward the stage.
 
@@ -8,27 +8,33 @@ Build a desktop 3D concert simulator inspired by the 15 January 2023 Carnival Wo
 
 ## Resume in a new chat
 
-**Use only after explicit Phase 5 visual approval, in a separate chat.**
+**Phase 7 visually approved. Use in a separate chat for scope review only.**
 
 ```text
 $openspec-explore
 
-Read docs/concert-simulator-handoff.md, docs/phase-5-review.md
-and docs/malaysia-concert-video-comparison.md.
-Phases 1–5 are visually approved. Preserve Front Center, Row D,
-Seat and Orbit, the floor and aisles, roofed crystal stage, tropical
-scenery, both 14 × 15 m screens, graphics controls, crowd, phones,
-sightlines and four-color Malaysia heart wands. Keep the singer,
-dual follow lights, six musicians and shared live feed. No dancers,
-runway, circular B-stage or delay towers.
+Review Phase 8 only, the cinematic HUD and advanced settings.
+Read docs/concert-simulator-handoff.md, docs/phase-7-review.md
+and docs/malaysia-concert-video-comparison.md. Check the repo and
+OpenSpec state. Use GPT-6.1 Terra for web research.
 
-Check the repo and OpenSpec state. Use GPT-6.1 Terra for web research.
-Review Phase 6 only, the fixed 395-second 七里香 timeline, lighting,
-camera and crowd cues, confetti and credits. Discuss one decision
-at a time, including deterministic seeking, manual color overrides,
-the 04:23 confetti cue, caption and credit sources, and the 1080p
-performance budget. Defer local media playback to Phase 7.
-Ask before creating artifacts. Do not implement or archive.
+Phases 1–7 are visually approved. Preserve Front Center, Row D,
+Seat and Orbit, floor and aisles, roofed crystal stage, tropical
+scenery, two 14 × 15 m screens, graphics controls, crowd, phones,
+sightlines, Malaysia heart wands with Auto and four manual colors,
+the singer, dual follow lights, six musicians and shared live feed.
+No dancers, runway, circular B-stage, delay towers, lyrics or credits.
+Keep the 395-second 七里香 show, deterministic seeking, all cues,
+04:23 confetti, 04:38 text-free nebula and 06:35 hold.
+Preserve visual-only and private local playback, media sync,
+Live/Video switching, full-frame video with blurred fill, volume,
+mute, error recovery, cleanup and the 1080p performance targets.
+
+Discuss one decision at a time. Review HUD layout, pink accents,
+seat and mode indicators, phase scrubber, media controls, idle
+auto-hide and keyboard focus, clean screenshots, advanced settings,
+preference persistence and performance. Decide which settings belong
+in Phase 8. Ask before creating artifacts. Do not implement or archive.
 ```
 
 Follow [AGENTS.md](../AGENTS.md) at every phase boundary. Generate the next chat prompt automatically and wait for explicit visual approval before advancing.
@@ -56,7 +62,7 @@ Follow [AGENTS.md](../AGENTS.md) at every phase boundary. Generate the next chat
 ### Stage, crowd and atmosphere
 
 - **Stage** — Preserve the roofed end stage, crystal palace arch with subtle Carnival ornaments and two 14 × 15 m physical LED cabinets. Exclude the thrust runway, circular B-stage and delay towers.
-- **Screens** — Both displays share one live camera feed. Timed Chinese caption overlays and optional local video remain future work. Use supplied or licensed text and media. No lyric or credit files have been supplied.
+- **Screens** — Both displays share one live camera feed. The Phase 6 ending is text-free. Omit lyrics and credits. Local video defaults to both cabinets over a blurred fill. Live remains selectable. The nebula takes priority at 04:38.
 - **Performers** — The user supplied a portrait for the articulated Jay Chou character. Use the metallic blue-silver song outfit, no cap, microphone, approximately ±6 m of travel and warm front and purple rear tracking lights. Keep six musicians and no dancers.
 - **Reactive crowd** — Mix standing and seated spectators, varied hair and clothing, waving heart wands, raised phones, friends interacting and occasional obstructions. Coordinate waves, sing-alongs and the confetti reaction with authored cues. Keep ambient cheering optional.
 - **Performance starting points** — Detailed people within 5 m, simplified animated models to 20 m, instanced figures to 60 m and silhouettes with glowing sticks beyond. Tune these distances with profiling. Use per-person timing offsets to avoid uniform motion.
@@ -69,12 +75,13 @@ The user's [Malaysia 2023 performance reference](https://www.youtube.com/watch?v
 | Time | Stage and lighting cues |
 |---|---|
 | 00:00–00:14 | Royal blue and indigo (`#0A1970`, `#060B28`), tropical foliage in cyan and pink (`#00E5FF`, `#FF2A85`), emerald-cyan pods (`#00F5D4`) and cool-white beams. |
-| 00:15–02:02 | Verse and first chorus. Sapphire wash (`#0F34A8`), cyan leaves on the side screens, pink rim lighting, sweeping white/cyan spots and pulsing lightsticks. |
+| 00:15–02:02 | Verse and first chorus. Sapphire wash (`#0F34A8`), shared live shots, pink rim lighting, sweeping white/cyan spots and pulsing lightsticks. |
 | 02:03–02:27 | Crowd interaction. Trusses shift from magenta-purple (`#D500F9`) to royal blue (`#1E40FF`). |
-| 02:28–04:23 | Final chorus. Build cyan/white sweeps into amber-gold (`#FFAB00`, `#FFD54F`). Launch dense silver and gold confetti at **04:23**. |
-| 04:24–06:35 | Blue-violet nebula (`#1A1054`, `#0D258C`), scrolling white credits, amber truss and warm-white band and dancer spots. Let confetti continue falling. |
+| 02:28–04:22 | Final chorus. Build cyan/white sweeps into amber-gold (`#FFAB00`, `#FFD54F`). |
+| 04:23–04:37 | Launch dense silver and gold confetti at **04:23** with a wide reveal, warm white and amber light. |
+| 04:38–06:35 | Both screens show a text-free blue-violet nebula with drifting stars and clouds. Keep warm light on the band. Let confetti continue falling. |
 
-Use elapsed show time for visual-only playback and media time for uploads. Seeking directly into the outro should give the same scene as playing through it. Decide how shorter or longer uploads behave before Phase 7.
+Use elapsed show time for visual-only playback. Preserve deterministic seeking when adding media time. Short recordings return to silent visuals. Longer ones stop at 06:35.
 
 ## Evidence and limits
 
@@ -94,9 +101,9 @@ Still needed for calibration are a final 2023 map, identifiable front-center aud
 2. End stage, crystal palace arch and physical LED screens — visually approved.
 3. Cinematic lighting, haze, bloom and shaders — visually approved.
 4. Spectators, crowd reactions and animated lightsticks — visually approved.
-5. Performers, band, live screens, stage scenery and Malaysia wands — visual approval pending.
-6. Fixed 七里香 timeline, cues, confetti and credits.
-7. Local audio/video playback and synchronization.
+5. Performers, band, live screens, stage scenery and Malaysia wands — visually approved.
+6. Fixed 七里香 timeline, cues, confetti and text-free nebula — visually approved.
+7. Local audio/video playback and synchronization — [visually approved](phase-7-review.md).
 8. Cinematic HUD and advanced settings.
 9. Visual refinement and performance optimization.
 
@@ -118,10 +125,20 @@ Lint, build, crowd checks, toggle restoration and camera checks passed. All thre
 
 ## Phase 5 visual review
 
-[`add-concert-performers-and-live-screens`](../openspec/changes/add-concert-performers-and-live-screens/proposal.md) is implemented. **Awaiting visual approval.** See the [review and raw data](phase-5-review.md), [Row D motion](../output/phase-5/motion.mp4), [stage](../output/phase-5/detail.png) and [portrait](../output/phase-5/portrait.png). The layered tropical scenery, six musicians, approximately 1.75 m articulated lead, dual spots, shared feed and four selectable Malaysia wand colors are in place. The likeness, lettering, instrument contact, 40-second shot mix and scenery placement are estimates. Confirm these visually before Phase 6.
+[`add-concert-performers-and-live-screens`](../openspec/changes/add-concert-performers-and-live-screens/proposal.md) is implemented. **Visually approved on 15 December 2026.** See the [review and raw data](phase-5-review.md), [Row D motion](../output/phase-5/motion.mp4), [stage](../output/phase-5/detail.png) and [portrait](../output/phase-5/portrait.png). The layered tropical scenery, six musicians, approximately 1.75 m articulated lead, dual spots, shared feed and four selectable Malaysia wand colors are in place. The likeness, lettering, instrument contact, 40-second shot mix and scenery placement are estimates. The restored first singer version is approved.
 
-Lint, build, targeted tests, strict validation, browser checks and all 56 prior output checksums passed. The three High views on M4 Pro at 1080p averaged 60.00 FPS with 59.52 FPS 1% lows and a 30.01 FPS feed. Keep the changes unarchived. Phase 6 questions include cue timing, seeking, color override priority, caption and credit sources, and the confetti budget.
+Lint, build, targeted tests, strict validation, browser checks and all 56 prior output checksums passed. The three High views on M4 Pro at 1080p averaged 60.00 FPS with 59.52 FPS 1% lows and a 30.01 FPS feed. Keep the changes unarchived. The following phase replaces this preview loop with authored direction.
+
+## Phase 6 visual review
+
+[`add-concert-show-timeline`](../openspec/changes/add-concert-show-timeline/proposal.md) adds visual-only transport, automatic and manual wand direction, broadcast shots and a deterministic finale. See the [Phase 6 review](phase-6-review.md), [launch clip](../output/phase-6/motion.mp4), [controls](../output/phase-6/controls.png), [04:35 peak](../output/phase-6/cue-275.png) and [text-free ending](../output/phase-6/cue-355.png). The tab suspends playback while hidden. The show holds at 06:35. The camera remains interactive.
+
+The cue timings and particle motion are estimates. The High, Medium and Low draws submit 40,000, 22,000 and 9,000 flakes respectively. All six 1080p High benchmark runs on M4 Pro averaged 60.00 FPS with 59.52 FPS 1% lows and 29.97–30.01 FPS during live coverage. The review details the subsequent buffer reuse fix. Lint, build, focused tests, OpenSpec validation and 29 deterministic frame comparisons passed. The bundle size warning remains. Keep all changes unarchived. The user visually approved Phase 6 on 15 December 2026. Phase 7 preserves the 395-second show and gives the nebula priority from 04:38.
+
+## Phase 7 visual review
+
+[`add-local-concert-media-playback`](../openspec/changes/add-local-concert-media-playback/proposal.md) received explicit visual approval on 15 December 2026. See the [review](phase-7-review.md), [landscape](../output/phase-7/landscape-media.png), [portrait](../output/phase-7/portrait-media.png) and [outro](../output/phase-7/media-278.png). Media stays in the browser. Use `src/media.ts` for clock ownership and `src/videoScreen.ts` for the shared full-frame video pass. Only audio preferences persist among media settings. Lint, build, strict validation, regression tests and 29 cue comparisons passed. Across 24 High 1080p M4 Pro runs the scene averaged 60.00 FPS with 59.52 FPS 1% lows. Chrome reported 5.2% video frame drops in Video mode and zero in Live with the same file. This remains a performance follow-up. Blur and fill brightness are estimates. The Vite bundle warning remains. HUD behavior, layout and advanced settings are open for Phase 8. Keep all changes unarchived.
 
 ## Technical checkpoint
 
-The Vite, React and TypeScript app uses Three.js and React Three Fiber. Run `pnpm dev` for the local preview. Inspect `src/layout.ts` for scale and block placement, `src/venue.ts` for geometry, `src/Signs.tsx` for Orbit labels, `src/Stage.tsx` for the LED surfaces and illumination, `src/stageGeometry.ts` for the deck, trusses and arch, `src/Camera.tsx` for the sightline, `src/Night.tsx` for the sky, `src/audience.ts` for placement, `src/Crowd.tsx`, `src/fanGeometry.ts` and `src/fanShader.ts` for spectators and props, `src/Rig.tsx` for moving fixtures and haze, `src/Lighting.tsx` for bloom and exposure, `src/graphics.ts` and `src/wands.ts` for preferences, `src/Scenery.tsx` for the foliage, `src/Performance.tsx` and `src/ensemble.ts` for the performers, and `src/show.ts` and `src/live.ts` for preview motion and camera direction. Preserve all earlier review images when capturing later phases.
+The Vite, React and TypeScript app uses Three.js and React Three Fiber. Run `pnpm dev` for the local preview. Inspect `src/layout.ts` for scale and block placement, `src/venue.ts` for geometry, `src/Signs.tsx` for Orbit labels, `src/Stage.tsx` for the LED surfaces and illumination, `src/stageGeometry.ts` for the deck, trusses and arch, `src/Camera.tsx` for the sightline, `src/Night.tsx` for the sky, `src/audience.ts` for placement, `src/Crowd.tsx`, `src/fanGeometry.ts` and `src/fanShader.ts` for spectators and props, `src/Rig.tsx` for moving fixtures and haze, `src/Lighting.tsx` for bloom and exposure, `src/graphics.ts` and `src/wands.ts` for preferences, `src/Scenery.tsx` for the foliage, `src/Performance.tsx` and `src/ensemble.ts` for the performers, and `src/show.ts` and `src/live.ts` for performance motion and camera direction. See `src/timeline.ts`, `src/playback.ts` and `src/Transport.tsx` for clock and controls, `src/Confetti.tsx` for the finale and `src/nebula.ts` for the screen background. Preserve all earlier review images when capturing later phases.

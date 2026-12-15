@@ -1,4 +1,6 @@
-import { useFrame } from '@react-three/fiber'
+import { lighting } from './timeline'
+import type { DirectionalLight } from 'three'
+import { useShowFrame } from './playback'
 import { useMemo, useRef } from 'react'
 import {
   AdditiveBlending,
@@ -14,21 +16,21 @@ import type { Graphics } from './graphics'
 const vertical = new Vector3(0, 1, 0)
 const key = new Vector3(-3, 15, 12),
   rim = new Vector3(1, 13, -3)
-export function Performance({
-  time,
-  settings,
-}: {
-  time: () => number
-  settings: Graphics
-}) {
+export function Performance({ settings }: { settings: Graphics }) {
+  const bandLight = useRef<DirectionalLight>(null)
   const lead = useMemo(() => singer(), []),
     players = useMemo(() => band(), [])
   const target = useMemo(() => new Object3D(), [])
   const pool = useRef<Group>(null),
     front = useRef<SpotLight>(null),
     rear = useRef<SpotLight>(null)
-  useFrame(() => {
-    const t = time()
+  useShowFrame((t) => {
+    const { gold } = lighting(t)
+    bandLight.current!.color.setRGB(
+      0.47 + 0.63 * gold,
+      0.62 + 0.25 * gold,
+      1 - 0.45 * gold,
+    )
     lead.update(t)
     players.update(t)
     const x = walk(Math.max(0, t - 0.085)).x
@@ -50,7 +52,12 @@ export function Performance({
       <primitive object={lead.surface} />
       <primitive object={players.surface} />
       <hemisphereLight args={['#d4dfff', '#9d70ce', 0.72]} />
-      <directionalLight position={[0, 8, 6]} intensity={1.15} color="#b7cfff" />
+      <directionalLight
+        ref={bandLight}
+        position={[0, 8, 6]}
+        intensity={1.15}
+        color="#b7cfff"
+      />
       <primitive object={target} />
       {[key, rim].map((pos, i) => (
         <spotLight

@@ -1,3 +1,4 @@
+import { Transport } from './Transport'
 import { colors, readHue, type Hue } from './wands'
 import { Lighting } from './Lighting'
 import {
@@ -163,6 +164,7 @@ export default function App() {
         )}
       </section>
       <footer>
+        <Transport />
         <div className="caption">
           {orbit ? 'Stadium overview' : 'Front Center  ·  Row D'}
           <span />
@@ -198,7 +200,7 @@ export default function App() {
           </button>
           <select
             aria-label="Lightstick color"
-            style={{ color: colors[hue] }}
+            style={{ color: hue === 'Auto' ? '#ff88c0' : colors[hue] }}
             value={hue}
             onChange={(e) => {
               const next = e.target.value as Hue
@@ -210,6 +212,7 @@ export default function App() {
               }
             }}
           >
+            <option>Auto</option>
             {Object.keys(colors).map((name) => (
               <option key={name}>{name}</option>
             ))}

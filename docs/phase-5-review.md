@@ -1,10 +1,10 @@
 # Phase 5 visual review
 
-**15 December 2026 · `add-concert-performers-and-live-screens` · Implementation complete · Visual approval pending**
+**15 December 2026 · `add-concert-performers-and-live-screens` · Implementation complete · Visually approved on 15 December 2026**
 
 Start with [Row D](../output/phase-5/seat.png), the [12.8-second motion capture](../output/phase-5/motion.mp4) and [3× detail](../output/phase-5/detail.png). Compare the [approved Phase 4 view](../output/phase-4/seat.png) and the [concert reference notes](malaysia-concert-video-comparison.md). The user subsequently approved extending the tropical graphics onto the physical stage.
 
-The singer has been restored to the first Phase 5 version at the user's request. The later portrait captures are retained for reference. Visual approval remains pending.
+The singer has been restored to the first Phase 5 version at the user's request. The later portrait captures are retained for reference. The restored version is the approved baseline.
 
 ## What to review
 
@@ -20,7 +20,7 @@ The singer has been restored to the first Phase 5 version at the user's request.
 
 ## Estimates and limits
 
-- The [asset notes](performance-assets.md) describe the original procedural geometry and user-supplied references. The measured neutral height is 1.751 m. Facial contours, fringe, hands, playing contact and proportions are approximations. Visual approval of the likeness remains open. The jacket follows the song footage.
+- The [asset notes](performance-assets.md) describe the original procedural geometry and user-supplied references. The measured neutral height is 1.751 m. Facial contours, fringe, hands, playing contact and proportions are approximations. The jacket follows the song footage.
 - The 40-second repeating preview uses estimated shot shares of 45% frontal, 20% profile, 15% audience, 10% wide and 10% close. These are design choices. The venue recording mainly shows the left display. The close inspection images use a wider review viewport than the cabinet face. The Row D captures show the actual crop.
 - The shared feed omits display faces and labels to avoid feedback. Phones retain symbolic artwork. Foreground gestures can briefly cross the view. The four hues and system-font lettering approximate the supplied photos. Electric magenta is the default.
 - This is an ambient preview. Song timing, lyrics, credits, confetti and local media remain deferred. Keep the approved 395-second timeline. The reference player displayed 6:34, so exact transitions remain estimates until cue review.
@@ -54,4 +54,4 @@ All three views passed the 58 average and 50 FPS 1% low thresholds. Feed timing 
 
 ## Decision
 
-Implementation is complete. Await explicit visual approval of the performer, band, scenery, screens, lightsticks and sightlines. Keep the change unarchived. The [Phase 6 prompt](concert-simulator-handoff.md#resume-in-a-new-chat) is for a separate chat after approval.
+Implementation and visual approval are complete. The approved performance, band, tropical scenery, displays, lightsticks and sightlines are the Phase 6 baseline. Keep the change unarchived. The evidence above describes the Phase 5 build. Current review scripts write to the Phase 6 directory.
