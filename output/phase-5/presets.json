@@ -1,0 +1,30 @@
+[
+  {
+    "quality": "High",
+    "res": "1024x1096",
+    "textures": 10,
+    "updates": 90,
+    "rate": 29.976019184667155
+  },
+  {
+    "quality": "Low",
+    "res": "512x548",
+    "textures": 10,
+    "updates": 60,
+    "rate": 19.99400179942045
+  },
+  {
+    "quality": "Medium",
+    "res": "768x822",
+    "textures": 10,
+    "updates": 90,
+    "rate": 29.984008528769763
+  },
+  {
+    "quality": "High",
+    "res": "1024x1096",
+    "textures": 10,
+    "updates": 90,
+    "rate": 29.99300163292252
+  }
+]

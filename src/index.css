@@ -1,0 +1,23 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #060818;
+  color: white;
+  font:
+    14px system-ui,
+    sans-serif;
+}
+#root {
+  height: 100dvh;
+  overflow: hidden;
+  position: relative;
+}
+canvas {
+  cursor: grab;
+  touch-action: none;
+}
+canvas:active {
+  cursor: grabbing;
+}

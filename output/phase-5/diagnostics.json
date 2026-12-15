@@ -1,0 +1,279 @@
+{
+  "stats": {
+    "seat": {
+      "counts": [
+        26,
+        0,
+        1476,
+        28485,
+        29987,
+        1819
+      ],
+      "draws": 92,
+      "gpuMs": 3.318083,
+      "hasTimer": true
+    },
+    "unlit": {
+      "counts": [
+        26,
+        0,
+        1476,
+        28485,
+        29987,
+        1819
+      ],
+      "draws": 91,
+      "gpuMs": 2.082374,
+      "hasTimer": true
+    },
+    "restored": {
+      "counts": [
+        26,
+        0,
+        1476,
+        28485,
+        29987,
+        1819
+      ],
+      "draws": 133,
+      "gpuMs": 10.455999,
+      "hasTimer": true
+    },
+    "wide": {
+      "counts": [
+        19,
+        26,
+        1992,
+        38564,
+        40601,
+        2427
+      ],
+      "draws": 134,
+      "gpuMs": 10.507958,
+      "hasTimer": true
+    },
+    "normal": {
+      "counts": [
+        26,
+        0,
+        1399,
+        28562,
+        29987,
+        1819
+      ],
+      "draws": 133,
+      "gpuMs": 6.077416,
+      "hasTimer": true
+    },
+    "double": {
+      "counts": [
+        18,
+        0,
+        2450,
+        8977,
+        11445,
+        703
+      ],
+      "draws": 92,
+      "gpuMs": 3.542708,
+      "hasTimer": true
+    },
+    "detail": {
+      "counts": [
+        15,
+        0,
+        6967,
+        587,
+        7569,
+        460
+      ],
+      "draws": 133,
+      "gpuMs": 4.256541,
+      "hasTimer": true
+    },
+    "back": {
+      "counts": [
+        18,
+        0,
+        3425,
+        8002,
+        11445,
+        703
+      ],
+      "draws": 92,
+      "gpuMs": 4.658333,
+      "hasTimer": true
+    },
+    "return": {
+      "counts": [
+        26,
+        0,
+        1399,
+        28562,
+        29987,
+        1819
+      ],
+      "draws": 133,
+      "gpuMs": 4.599749,
+      "hasTimer": true
+    },
+    "near": {
+      "counts": [
+        41,
+        426,
+        3380,
+        12613,
+        16460,
+        966
+      ],
+      "draws": 38,
+      "gpuMs": 5.868791,
+      "hasTimer": true
+    },
+    "faces": {
+      "counts": [
+        49,
+        377,
+        1499,
+        223,
+        2148,
+        140
+      ],
+      "draws": 77,
+      "gpuMs": 3.392958,
+      "hasTimer": true
+    },
+    "phone": {
+      "counts": [
+        90,
+        1398,
+        2038,
+        0,
+        3526,
+        198
+      ],
+      "draws": 77,
+      "gpuMs": 8.889791,
+      "hasTimer": true
+    },
+    "neighbors": {
+      "counts": [
+        39,
+        429,
+        3561,
+        11544,
+        15573,
+        969
+      ],
+      "draws": 37,
+      "gpuMs": 6.555791,
+      "hasTimer": true
+    },
+    "orbit": {
+      "counts": [
+        0,
+        0,
+        26,
+        16875,
+        16901,
+        1034
+      ],
+      "draws": 116,
+      "gpuMs": 2.251666,
+      "hasTimer": true
+    },
+    "close": {
+      "counts": [
+        0,
+        0,
+        1934,
+        6269,
+        8203,
+        491
+      ],
+      "draws": 108,
+      "gpuMs": 5.655083,
+      "hasTimer": true
+    },
+    "overhead": {
+      "counts": [
+        0,
+        0,
+        0,
+        38119,
+        38119,
+        2294
+      ],
+      "draws": 163,
+      "gpuMs": 5.34775,
+      "hasTimer": true
+    },
+    "gesture0": {
+      "counts": [
+        43,
+        456,
+        3465,
+        12496,
+        16460,
+        966
+      ],
+      "draws": 79,
+      "gpuMs": 4.384333,
+      "hasTimer": true
+    },
+    "gesture1": {
+      "counts": [
+        43,
+        456,
+        3465,
+        12496,
+        16460,
+        966
+      ],
+      "draws": 79,
+      "gpuMs": 6.325083,
+      "hasTimer": true
+    },
+    "gesture2": {
+      "counts": [
+        43,
+        456,
+        3465,
+        12496,
+        16460,
+        966
+      ],
+      "draws": 79,
+      "gpuMs": 4.856249,
+      "hasTimer": true
+    },
+    "gesture3": {
+      "counts": [
+        43,
+        456,
+        3465,
+        12496,
+        16460,
+        966
+      ],
+      "draws": 79,
+      "gpuMs": 7.082333,
+      "hasTimer": true
+    },
+    "gesture4": {
+      "counts": [
+        43,
+        456,
+        3465,
+        12496,
+        16460,
+        966
+      ],
+      "draws": 79,
+      "gpuMs": 6.107874,
+      "hasTimer": true
+    }
+  },
+  "matchedToggle": true,
+  "errors": []
+}
